@@ -17,6 +17,8 @@
     "@clack/prompts": "^1.9.1",
     "@langchain/openai": "^1.9.1",
     "axios": "^1.23.0",
-    "markdansi": "^0.4.0"
+    "langchain": "^1.6.16",
+    "markdansi": "^0.4.0",
+    "zod": "^4.6.7"
   }
 }

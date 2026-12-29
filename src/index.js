@@ -4,8 +4,10 @@ import { ensureConfigDirectory, ensureConfigFile } from "./utils/fs.utils.js"
 import { ensureApiKey, getAPIKey } from "./utils/config.utils.js"
 import { intro, outro, text, log } from "@clack/prompts"
 import { createModel } from "./ai/model.js"
-import { HumanMessage } from "langchain"
+import { HumanMessage, createAgent, AIMessageChunk, ToolMessageChunk } from "langchain"
 import { render, createMarkdownStreamer } from "markdansi"
+import tools from "./ai/tools.js"
+import { CURRENT_DIR } from "./utils/constant.utils.js"
 
 
 await ensureConfigDirectory();
@@ -17,6 +19,15 @@ intro("Welcome to the Agentic AI CLI!");
 await ensureApiKey();
 
 const model = createModel(await getAPIKey());
+
+const agent = createAgent({
+    model: model,
+    tools: tools,
+    systemPrompt: `
+    - Your name is goodcode
+    - Current working directory is ${CURRENT_DIR}
+    `,
+})
 
 let messages = [];
 
@@ -32,9 +43,11 @@ while (true) {
 
     messages.push(new HumanMessage(userInput));
 
-    const stream = await model.stream(messages);
+    const stream = await agent.stream({
+        messages: messages
+    }, { streamMode: [ "messages", "values" ], recursionLimit: 100 });
 
-    let AIMessageChunk = null
+    let AIChunk = null
 
     log.info("AI: ");
 
@@ -43,19 +56,29 @@ while (true) {
         render: (markdown) => render(markdown)
     });
 
-    for await (const chunk of stream) {
+    let agentMessages = null
+
+    for await (const [ mode, payload ] of stream) {
+
+        if (mode == "values") {
+            agentMessages = payload.messages;
+            continue;
+        }
+
+        const [ chunk, metadata ] = payload;
+
+        if (!AIMessageChunk.isInstance(chunk)) {
+            continue;
+        }
+
         process.stdout.write(renderer.push(chunk.content));
 
-        if (!AIMessageChunk) {
-            AIMessageChunk = chunk;
-        } else {
-            AIMessageChunk = AIMessageChunk.concat(chunk);
-        }
+
     }
 
     process.stdout.write(renderer.finish());
 
-    messages.push(AIMessageChunk);
+    messages = agentMessages;
 
     process.stdout.write("\n");
 
