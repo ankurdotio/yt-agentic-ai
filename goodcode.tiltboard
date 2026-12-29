@@ -1,0 +1,21 @@
+{
+  "tiltboard": 1,
+  "view": "flat",
+  "items": [
+    {"id":"bvzr1cvw3g","k":"node","t":"custom","x":-1,"y":-6,"label":"Folder","g":"folder","gd":"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"},
+    {"id":"57vsasvyoi","k":"node","t":"custom","x":-1,"y":-2,"label":"Folder","g":"folder","gd":"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"},
+    {"id":"geaqkgw07d","k":"text","x":2.5,"y":-6,"text":"/Project 1","font":"sans","size":24,"align":"left"},
+    {"id":"vyfrx4w7jw","k":"text","x":2.562,"y":-2,"text":"/Project 2","font":"sans","size":24,"align":"left"},
+    {"id":"rq2dz7wbcm","k":"node","t":"custom","x":-1,"y":3,"label":"Folder","g":"folder","gd":"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"},
+    {"id":"cb26i3wbcm","k":"text","x":2.73,"y":3,"text":"/ AI project","font":"sans","size":24,"align":"left"},
+    {"id":"xtb9mawwyq","k":"text","x":8,"y":-6,"text":"goodcode","font":"sans","size":24,"align":"left"},
+    {"id":"vgp87kx0vg","k":"text","x":8,"y":-2,"text":"goodcode","font":"sans","size":24,"align":"left"},
+    {"id":"8sdxszx252","k":"text","x":8,"y":3,"text":"goodcode","font":"sans","size":24,"align":"left"},
+    {"id":"cr18kwyhma","k":"node","t":"custom","x":-14.5,"y":-1,"label":"Folder","g":"folder","gd":"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"},
+    {"id":"ry7gxmyjng","k":"text","x":-12,"y":-1,"text":"HomeDir","font":"sans","size":24,"align":"left"},
+    {"id":"gkfvn3xgx","k":"text","x":-12.613,"y":3.752,"text":".goodcode","font":"sans","size":24,"align":"left"},
+    {"id":"5mddkf2g6c","k":"text","x":-12,"y":4.5,"text":"config.json","font":"sans","size":24,"align":"left"}
+  ],
+  "steps": [],
+  "opts": {"rps":400,"writes":25}
+}
