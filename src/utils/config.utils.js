@@ -28,7 +28,7 @@ async function setAPIKey(apiKey) {
     }
 }
 
-async function getAPIKey() {
+export async function getAPIKey() {
     try {
         const data = await fs.readFile(CONFIG_FILE, "utf-8");
         const config = JSON.parse(data);
